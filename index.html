@@ -3,80 +3,228 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rent Ledger — Md Akbar Khan</title>
+  <title>Rent Ledger (2026–2029) - Md Akbar Khan</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 760px; margin: 28px auto; padding: 0 16px; color: #1f2937; background: #f8fafc; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px; margin-bottom: 16px; }
-    h1 { margin: 0 0 6px; font-size: 22px; }
-    .meta { color: #4b5563; font-size: 14px; margin-bottom: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    body { font-family: Arial, sans-serif; max-width: 980px; margin: 24px auto; padding: 0 14px; color: #1f2937; background: #f8fafc; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 20px; }
+    .top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+    h1 { margin: 0; font-size: 22px; }
+    .meta { color: #4b5563; font-size: 14px; margin-top: 6px; }
+    .renewal-note { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 8px; padding: 10px 12px; margin-top: 12px; font-size: 13px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button { padding: 7px 11px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; font-size: 13px; }
+    button.primary { background: #111827; color: #fff; border-color: #111827; }
+    .toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 6px; background: #f9fafb; cursor: pointer; }
+    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 16px 0; }
     .box { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; }
-    .label { font-size: 12px; color: #6b7280; }
-    .val { font-size: 18px; font-weight: bold; margin-top: 4px; }
+    .box .lbl { font-size: 12px; color: #6b7280; }
+    .box .val { font-size: 18px; font-weight: bold; margin-top: 4px; }
     table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-    th, td { border-bottom: 1px solid #e5e7eb; padding: 10px 8px; text-align: left; font-size: 14px; }
+    th, td { border-bottom: 1px solid #e5e7eb; padding: 8px 6px; text-align: left; font-size: 13px; }
     th { background: #f3f4f6; }
-    button { padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; }
-    .paid { color: #065f46; background: #d1fae5; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: bold; }
-    .pending { color: #92400e; background: #fef3c7; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: bold; }
+    input[type="number"] { width: 92px; padding: 4px 6px; border: 1px solid #cbd5e1; border-radius: 5px; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: bold; display: inline-block; }
+    .paid { background: #d1fae5; color: #065f46; }
+    .partial { background: #fef3c7; color: #92400e; }
+    .pending { background: #e5e7eb; color: #374151; }
     @media print { .no-print { display: none; } body { background: #fff; } }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>Rent Ledger</h1>
-    <div class="meta">Tenant: <strong>Md Akbar Khan</strong> | Landlord: <strong>Mr. Naseem Sahab</strong> | Cycle: <strong>21st to 21st</strong></div>
-    <div class="grid">
-      <div class="box"><div class="label">Monthly Rent</div><div class="val">₹6,000</div></div>
-      <div class="box"><div class="label">Advance Paid (Nov 29)</div><div class="val">₹3,000</div></div>
-      <div class="box"><div class="label">Balance Due (Dec 21)</div><div class="val">₹3,000</div></div>
-      <div class="box"><div class="label">Total Advance</div><div class="val">₹6,000</div></div>
+    <div class="top">
+      <div>
+        <h1>Rent Ledger – Md Akbar Khan</h1>
+        <div class="meta">Landlord: Mr. Naseem Sahab | 21 Dec 2026 – 21 Dec 2029 | Y1: ₹6,000 | Y2: ₹6,500 | Y3: ₹6,500 (+10% optional)</div>
+      </div>
+      <div class="actions no-print">
+        <label class="toggle">
+          <input type="checkbox" id="y3Hike" onchange="toggleY3Hike(this.checked)" />
+          <span>10% Hike in Year 3</span>
+        </label>
+        <button class="primary" onclick="copyWhatsApp()">Copy WhatsApp Text</button>
+        <button onclick="window.print()">Print / Save PDF</button>
+        <button onclick="exportData()">Export Backup</button>
+        <button onclick="document.getElementById('importFile').click()">Import Backup</button>
+        <input id="importFile" type="file" accept=".json" style="display:none" onchange="importData(event)" />
+      </div>
     </div>
-  </div>
 
-  <div class="card">
-    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-      <strong>Payment Records</strong>
-      <button class="no-print" onclick="window.print()">Print / Save PDF</button>
+    <div class="renewal-note" id="renewalNote"></div>
+
+    <div class="summary">
+      <div class="box"><div class="lbl">3-Year Total Rent</div><div class="val" id="sumRent">₹0</div></div>
+      <div class="box"><div class="lbl">Total Paid</div><div class="val" id="sumPaid">₹0</div></div>
+      <div class="box"><div class="lbl">Total Balance</div><div class="val" id="sumBal">₹0</div></div>
     </div>
+
     <table>
       <thead>
-        <tr><th>Date</th><th>Particulars</th><th>Amount</th><th>Status</th><th class="no-print">Action</th></tr>
+        <tr>
+          <th>#</th>
+          <th>Cycle (21st–21st)</th>
+          <th>Year Rate</th>
+          <th>Paid (₹)</th>
+          <th>Balance</th>
+          <th>Status</th>
+          <th class="no-print">Action</th>
+        </tr>
       </thead>
       <tbody id="rows"></tbody>
     </table>
   </div>
 
   <script>
-    const KEY = "akbar_rent_ledger_v1";
-    const defaults = [
-      { date: "2026-11-29", item: "Advance — Part 1", amount: 3000, paid: true },
-      { date: "2026-12-21", item: "Advance — Part 2 (Balance)", amount: 3000, paid: false },
-      { date: "2026-12-21", item: "Monthly Rent (21 Dec – 21 Jan)", amount: 6000, paid: false }
-    ];
-    let records = JSON.parse(localStorage.getItem(KEY) || "null") || defaults;
+    const STORAGE_KEY = "rent_ledger_akbar_2026_2029_v2";
+    const HIKE_KEY = "rent_ledger_akbar_y3_hike_v2";
+    const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+    let y3Hike = localStorage.getItem(HIKE_KEY) === "1";
+    document.getElementById("y3Hike").checked = y3Hike;
+
+    function getRateForYear(yearIndex) {
+      if (yearIndex === 0) return 6000;
+      if (yearIndex === 1) return 6500;
+      return y3Hike ? Math.round(6500 * 1.1) : 6500;
+    }
+
+    function getRenewalRate() {
+      const y3Rate = getRateForYear(2);
+      return Math.round(y3Rate * 1.1);
+    }
+
+    function buildCycles() {
+      const list = [];
+      let y = 2026, m = 11; // Dec 2026
+      for (let i = 0; i < 36; i++) {
+        const yearIndex = Math.floor(i / 12); // 0, 1, 2
+        const rent = getRateForYear(yearIndex);
+        const nextM = (m + 1) % 12;
+        const nextY = m === 11 ? y + 1 : y;
+        list.push({
+          id: i,
+          label: `21 ${MONTHS[m]} ${y} – 21 ${MONTHS[nextM]} ${nextY}`,
+          rent,
+          paid: 0
+        });
+        y = nextY;
+        m = nextM;
+      }
+      return list;
+    }
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      const base = buildCycles();
+      if (!saved) return base;
+      try {
+        const parsed = JSON.parse(saved);
+        return base.map(row => ({ ...row, paid: Number(parsed[row.id] ?? row.paid) || 0 }));
+      } catch {
+        return base;
+      }
+    }
+
+    let cycles = loadState();
+
+    function toggleY3Hike(checked) {
+      y3Hike = checked;
+      localStorage.setItem(HIKE_KEY, checked ? "1" : "0");
+      const paidMap = {};
+      cycles.forEach(c => paidMap[c.id] = c.paid);
+      cycles = buildCycles().map(row => ({ ...row, paid: paidMap[row.id] || 0 }));
+      render();
+    }
+
+    function saveState() {
+      const map = {};
+      cycles.forEach(c => map[c.id] = c.paid);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+    }
+
+    function setPaid(id, val) {
+      const row = cycles[id];
+      row.paid = Math.max(0, Number(val) || 0);
+      saveState();
+      render();
+    }
 
     function render() {
       const tbody = document.getElementById("rows");
       tbody.innerHTML = "";
-      records.forEach((r, i) => {
+      let totalRent = 0, totalPaid = 0, totalBal = 0;
+
+      cycles.forEach(c => {
+        const bal = Math.max(0, c.rent - c.paid);
+        totalRent += c.rent;
+        totalPaid += c.paid;
+        totalBal += bal;
+
+        let badgeClass = "pending", badgeText = "Pending";
+        if (bal === 0 && c.paid >= c.rent) { badgeClass = "paid"; badgeText = "Cleared"; }
+        else if (c.paid > 0) { badgeClass = "partial"; badgeText = "Partial"; }
+
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td>${r.date}</td>
-          <td>${r.item}</td>
-          <td>₹${r.amount.toLocaleString("en-IN")}</td>
-          <td><span class="${r.paid ? "paid" : "pending"}">${r.paid ? "Paid" : "Pending"}</span></td>
-          <td class="no-print"><button onclick="toggle(${i})">${r.paid ? "Mark Pending" : "Mark Paid"}</button></td>
+          <td>${c.id + 1}</td>
+          <td>${c.label}</td>
+          <td>₹${c.rent.toLocaleString("en-IN")}</td>
+          <td><input type="number" min="0" step="100" value="${c.paid}" onchange="setPaid(${c.id}, this.value)" /></td>
+          <td>₹${bal.toLocaleString("en-IN")}</td>
+          <td><span class="badge ${badgeClass}">${badgeText}</span></td>
+          <td class="no-print"><button onclick="setPaid(${c.id}, ${c.rent})">Mark Clear</button></td>
         `;
         tbody.appendChild(tr);
       });
-      localStorage.setItem(KEY, JSON.stringify(records));
+
+      const renewalRate = getRenewalRate();
+      document.getElementById("renewalNote").textContent =
+        `Renewal Note (From 21 Dec 2029): After completing 3 years, rent increases by 10% to ₹${renewalRate.toLocaleString("en-IN")}/month upon renewal.`;
+
+      document.getElementById("sumRent").textContent = "₹" + totalRent.toLocaleString("en-IN");
+      document.getElementById("sumPaid").textContent = "₹" + totalPaid.toLocaleString("en-IN");
+      document.getElementById("sumBal").textContent = "₹" + totalBal.toLocaleString("en-IN");
     }
 
-    function toggle(i) {
-      records[i].paid = !records[i].paid;
-      render();
+    function copyWhatsApp() {
+      const nextDue = cycles.find(c => Math.max(0, c.rent - c.paid) > 0);
+      const y3Rate = getRateForYear(2);
+      const renewalRate = getRenewalRate();
+      const lines = [
+        "Rent Ledger – Md Akbar Khan (Landlord: Mr. Naseem Sahab)",
+        `Period: 21 Dec 2026 – 21 Dec 2029 (Y1 ₹6,000 | Y2 ₹6,500 | Y3 ₹${y3Rate.toLocaleString("en-IN")})`,
+        `Renewal (from 21 Dec 2029): +10% hike → ₹${renewalRate.toLocaleString("en-IN")}/month`,
+        ...cycles.filter(c => c.paid > 0 || (nextDue && c.id === nextDue.id)).map(c => {
+          const bal = Math.max(0, c.rent - c.paid);
+          return `- ${c.label}: Rent ₹${c.rent}, Paid ₹${c.paid}, Bal ₹${bal}`;
+        })
+      ];
+      navigator.clipboard.writeText(lines.join("\n")).then(() => alert("WhatsApp summary copied!"));
     }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(cycles.map(c => ({ id: c.id, paid: c.paid })), null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "rent-ledger-backup.json";
+      a.click();
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const arr = JSON.parse(reader.result);
+          arr.forEach(item => { if (cycles[item.id]) cycles[item.id].paid = Number(item.paid) || 0; });
+          saveState();
+          render();
+        } catch { alert("Invalid backup file"); }
+      };
+      reader.readAsText(file);
+    }
+
     render();
   </script>
 </body>
